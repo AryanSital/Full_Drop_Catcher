@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drop Catcher – charity: water</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============== TITLE SCREEN ============== -->
+  <div id="title-screen" class="screen show">
+    <!-- Falling drops BG -->
+    <div class="bg-drops" aria-hidden="true"></div>
+    <!-- Floating bubbles -->
+    <div class="bg-bubbles" aria-hidden="true"></div>
+    <!-- Waves bottom -->
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,213.3C960,224,1056,192,1152,165.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L0,320Z"
+              fill="rgba(255,255,255,.15)"></path>
+      </svg>
+      <svg class="wave wave-2" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,224L48,213.3C96,203,192,181,288,186.7C384,192,480,224,576,234.7C672,245,768,235,864,213.3C960,192,1056,160,1152,165.3C1248,171,1344,213,1392,234.7L1440,256L1440,320L0,320Z"
+              fill="rgba(255,255,255,.08)"></path>
+      </svg>
+    </div>
+
+    <div class="title-wrap">
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <img
+          id="cw-logo"
+          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68ec214dcdb441fe4d0f55ab/0c394c52e_Image10-12-25at516PM.jpeg"
+          alt="charity: water logo"
+        />
+      </div>
+
+      <!-- Title -->
+      <div class="title-text">
+        <h1 class="title-line title-main">DROP</h1>
+        <h1 class="title-line title-sub">CATCHER</h1>
+
+        <div class="title-tagline">
+          <span class="heart">❤</span>
+          <span class="tag">Every Drop Counts</span>
+          <span class="heart">❤</span>
+        </div>
+
+        <div id="high-score-pill" class="pill hidden">
+          <span class="pill-icon">🏆</span>
+          <span>High Score: <b id="high-score">0</b></span>
+        </div>
+      </div>
+
+      <!-- Feature cards -->
+      <div class="feature-grid">
+        <div class="card"><div class="card-icon">🎯</div><div class="card-title">Catch Clean Water</div></div>
+        <div class="card"><div class="card-icon">💙</div><div class="card-title">Save Your Lives</div></div>
+        <div class="card"><div class="card-icon">🏆</div><div class="card-title">Beat Your Best</div></div>
+      </div>
+
+      <!-- Mode Select -->
+      <div class="cta-row">
+        <button id="adventure-btn" class="btn btn-primary pulse">
+          <span class="btn-ico">🌊</span> ADVENTURE MODE
+        </button>
+        <button id="levels-btn" class="btn btn-outline">
+          <span class="btn-ico">⭐</span> DIFFICULTY MODES
+        </button>
+        <button id="tutorial-btn" class="btn btn-light">
+          <span class="btn-ico">ℹ</span>
+        </button>
+      </div>
+
+      <!-- Quick tips -->
+      <div class="tips">
+        <div class="tips-title">🎮 Quick Tips</div>
+        <div class="tips-body">💧 Blue = +3 • 🖤 Black = −2 • ⭐ Gold = Power-Up • 🔥 Build combos for bonus points</div>
+      </div>
+
+      <!-- charity: water link -->
+      <a class="cw-pill" href="https://www.charitywater.org" target="_blank" rel="noopener">
+        <span class="cw-ico">💧</span>
+        <span class="cw-text">
+          <span class="cw-small">Playing for</span>
+          <span class="cw-brand">charity: water</span>
+          <span class="cw-cta">Click to learn more</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <div class="modal-card">
+        <button class="modal-x" id="tutorial-close" aria-label="Close tutorial">✖</button>
+        <h2 id="tutorial-title">How to Play</h2>
+        <div class="tutorial-list">
+          <div class="trow t-blue"><div class="t-ico">🎮</div><div><b>Move Your Bucket</b><div>Use ← → on desktop or touch/drag on mobile</div></div></div>
+          <div class="trow t-green"><div class="t-ico">💧</div><div><b>Catch Clean Water</b><div>Blue drops = +3; combos multiply your score</div></div></div>
+          <div class="trow t-red"><div class="t-ico">🖤</div><div><b>Avoid Polluted</b><div>Black drops = −2 and break your combo</div></div></div>
+          <div class="trow t-gold"><div class="t-ico">⭐</div><div><b>Collect Power-Ups</b><div>Golden stars grant random abilities</div></div></div>
+          <div class="trow t-purple"><div class="t-ico">❤️</div><div><b>Don't Miss Clean Drops</b><div>Missing clean costs 1 life — 0 lives = Game Over</div></div></div>
+        </div>
+        <button id="tutorial-ok" class="btn btn-primary">Got It! Let's Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Difficulty Select Modal -->
+  <div id="level-select-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="level-select-title">
+    <div class="modal-card">
+      <button class="modal-x" id="level-select-close" aria-label="Close difficulty selection">✖</button>
+      <h2 id="level-select-title">Choose Your Difficulty</h2>
+      <p style="text-align:center;color:#2563eb;font-weight:700;margin-bottom:12px;">
+        Score 30 or more to unlock the next difficulty!
+      </p>
+
+      <div id="level-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;">
+        <!-- Difficulty buttons dynamically created via JS -->
+      </div>
+
+      <div style="text-align:center;margin-top:12px;">
+        <button id="level-back-btn" class="btn btn-outline">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== GAME SCREEN ============== -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Touch indicator -->
+    <div id="touch-indicator" class="touch-ind indicator hidden" aria-hidden="true">
+      <div class="ring ring-outer"></div>
+      <div class="ring ring-inner"></div>
+    </div>
+
+    <!-- HUD Top -->
+    <div class="hud top">
+      <div class="hud-left">
+        <!-- Lives -->
+        <div class="panel lives" id="lives-panel">
+          <div class="panel-title red">LIVES</div>
+          <div class="lives-row" id="lives-row"></div>
+        </div>
+        <!-- Difficulty Level -->
+        <div class="panel level">
+          <div class="panel-title white">DIFFICULTY</div>
+          <div class="panel-value" id="level-val">1</div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <!-- Combo -->
+        <div class="panel combo hidden" id="combo-panel">
+          <div class="panel-title white">COMBO 🔥</div>
+          <div class="panel-value" id="combo">0×</div>
+        </div>
+        <!-- Score -->
+        <div class="panel score">
+          <div class="panel-title blue">SCORE</div>
+          <div class="panel-value" id="score">0</div>
+        </div>
+        <!-- Best -->
+        <div class="panel best">
+          <div class="panel-title white">BEST</div>
+          <div class="panel-value" id="best">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active power-ups -->
+    <div id="powerups-bar" class="powerups hidden"></div>
+
+    <!-- Celebration -->
+    <div id="celebration" class="celebration hidden"></div>
+
+    <!-- Paused overlay -->
+    <div id="paused-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-icon">⏸</div>
+        <div class="overlay-title blue">PAUSED</div>
+        <div class="overlay-sub">Take a breath, the game is waiting!</div>
+        <button id="resume-btn" class="btn btn-primary lg"><span>▶</span> Resume</button>
+      </div>
+    </div>
+
+    <!-- Game Over overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="overlay-card tall">
+        <div class="overlay-icon red">💧</div>
+        <div class="overlay-title red">Water Wasted</div>
+        <div class="overlay-sub">Game Over</div>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-val blue" id="final-score">0</div><div class="stat-label">Final Score</div></div>
+          <div class="stat"><div class="stat-val purple" id="final-level">Beginner</div><div class="stat-label">Difficulty</div></div>
+          <div class="stat"><div class="stat-val orange" id="final-bestcombo">0×</div><div class="stat-label">Best Combo</div></div>
+          <div class="stat"><div class="stat-val green" id="final-accuracy">0%</div><div class="stat-label">Accuracy</div></div>
+          <div class="stat"><div class="stat-val cyan" id="final-clean">0</div><div class="stat-label">Clean Drops</div></div>
+          <div class="stat"><div class="stat-val gray" id="final-polluted">0</div><div class="stat-label">Polluted</div></div>
+        </div>
+
+        <div id="new-high" class="new-high hidden">🏆 NEW HIGH SCORE!</div>
+
+        <div class="actions">
+          <button id="play-again" class="btn btn-primary lg">↻ Play Again</button>
+          <button id="back-to-menu" class="btn btn-outline lg">⌂ Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom controls while playing -->
+    <div class="hud bottom">
+      <button id="menu-btn" class="btn btn-outline">⌂ Menu</button>
+      <button id="pause-btn" class="btn btn-purple"><span id="pause-ico">⏸</span> <span id="pause-text">Pause</span></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
